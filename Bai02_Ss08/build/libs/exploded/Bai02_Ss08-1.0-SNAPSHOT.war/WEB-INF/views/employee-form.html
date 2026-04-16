@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Employee</title>
+</head>
+<body>
+<h2>Add Employee</h2>
+
+<form th:action="@{/hr/add-employee}" th:object="${employee}" method="post">
+    <div>
+        <label for="age">Age:</label>
+        <input id="age" type="number" th:field="*{age}" min="18" max="60"/>
+        <p th:if="${#fields.hasErrors('age')}" th:errors="*{age}" style="color: red;"></p>
+    </div>
+
+    <div>
+        <label for="email">Email:</label>
+        <input id="email" type="email" th:field="*{email}"/>
+        <p th:if="${#fields.hasErrors('email')}" th:errors="*{email}" style="color: red;"></p>
+    </div>
+
+    <button type="submit">Submit</button>
+</form>
+</body>
+</html>
+
