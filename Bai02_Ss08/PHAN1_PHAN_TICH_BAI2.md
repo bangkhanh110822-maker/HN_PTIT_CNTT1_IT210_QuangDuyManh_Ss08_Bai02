@@ -3,9 +3,7 @@
 ## Vì sao đã có `bindingResult.hasErrors()` nhưng hệ thống vẫn trả về 400?
 
 Nguyên nhân chính là **đặt sai vị trí tham số `BindingResult` trong method Controller**.
-
-Ví dụ sai (đúng như ảnh bạn gửi):
-
+ví dụ sai
 ```java
 public String saveEmployee(
     @Valid @ModelAttribute("employee") EmployeeDto employee,
@@ -17,7 +15,7 @@ Trong Spring MVC, `BindingResult` **bắt buộc phải đứng ngay sau** đố
 
 Khi đặt `Model` chen giữa:
 
-- Spring không gắn lỗi validate vào `bindingResult` của bạn.
+- Spring không gắn lỗi validate vào `bindingResult`.
 - Nếu dữ liệu sai (ví dụ `age = 16`), Spring ném `MethodArgumentNotValidException`.
 - Exception này mặc định dẫn đến **HTTP 400 Bad Request**.
 - Vì vậy request bị dừng trước khi chạy tới `if (bindingResult.hasErrors())`.
